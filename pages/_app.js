@@ -19,6 +19,10 @@ import { useRouter } from 'next/router'
 import { ga_measurement_id, pageview } from '../lib/google-analytics'
 // /google analytics
 
+// vercel analytics
+import { Analytics } from '@vercel/analytics/react'
+// /vercel analytics
+
 function MyApp({ Component, pageProps }) {
   // google analytics
   // will log page views on route change if new routes are added
@@ -40,6 +44,7 @@ function MyApp({ Component, pageProps }) {
       <ThemeProvider>
         <Component {...pageProps} />
       </ThemeProvider>
+      <Analytics />
     </>
   )
 }
